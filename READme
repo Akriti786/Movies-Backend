@@ -1,0 +1,146 @@
+https://www.themoviedb.org/
+
+this is a website where we will get the TMDB key after we login 
+
+
+
+
+// // import express from "express";
+// // import axios from "axios";
+// // import cors from "cors";
+// // import dotenv from "dotenv";
+
+// // dotenv.config();
+
+// // const app = express();
+// // app.use(cors());
+
+// // const TMDB_BASE = "https://api.themoviedb.org/3";
+// // const API_KEY = process.env.TMDB_KEY;
+
+// // // TMDB helper
+// // async function tmdb(path, params = {}) {
+// //   const res = await axios.get(`${TMDB_BASE}${path}`, {
+// //     params: { api_key: API_KEY, ...params },
+// //   });
+// //   return res.data;
+// // }
+
+// // // Trending movies
+// // app.get("/api/trending", async (req, res) => {
+// //   try {
+// //     const data = await tmdb("/trending/movie/week");
+// //     res.json(data);
+// //   } catch (e) {
+// //     console.error(e);
+// //     res.status(500).json({ error: "Failed to fetch trending" });
+// //   }
+// // });
+
+// // // Search movies
+// // app.get("/api/search", async (req, res) => {
+// //   const { query } = req.query;
+// //   if (!query) return res.json({ results: [] });
+
+// //   try {
+// //     const data = await tmdb("/search/movie", { query });
+// //     res.json(data);
+// //   } catch (e) {
+// //     console.error(e);
+// //     res.status(500).json({ error: "Search failed" });
+// //   }
+// // });
+
+// // // Movie details
+// // app.get("/api/movie/:id", async (req, res) => {
+// //   try {
+// //     const data = await tmdb(`/movie/${req.params.id}`);
+// //     res.json(data);
+// //   } catch (e) {
+// //     console.error(e);
+// //     res.status(500).json({ error: "Movie details error" });
+// //   }
+// // });
+
+// // const PORT = process.env.PORT || 5000;
+
+// // app.listen(PORT, "0.0.0.0", () =>
+// //   console.log(`Backend running on http://0.0.0.0:${PORT}`)
+// // );
+
+
+
+// // backend/index.js
+// import express from "express";
+// import axios from "axios";
+// import cors from "cors";
+// import dotenv from "dotenv";
+
+// dotenv.config();
+
+// const app = express();
+// app.use(cors());
+
+// const TMDB_BASE = "https://api.themoviedb.org/3";
+// const API_KEY = process.env.TMDB_KEY;
+
+// if (!API_KEY) {
+//   console.error("Error: TMDB_KEY not found in .env");
+//   process.exit(1);
+// }
+
+// // TMDB helper
+// async function tmdb(path, params = {}) {
+//   try {
+//     const res = await axios.get(`${TMDB_BASE}${path}`, {
+//       params: { api_key: API_KEY, ...params },
+//     });
+//     return res.data;
+//   } catch (e) {
+//     throw e.response?.data || new Error(e.message);
+//   }
+// }
+
+// // Trending Movies
+// app.get("/api/trending", async (req, res) => {
+//   try {
+//     const data = await tmdb("/trending/movie/week");
+//     res.json(data);
+//   } catch (e) {
+//     console.error("Trending error:", e);
+//     res.status(500).json({ error: "Failed to fetch trending" });
+//   }
+// });
+
+// // Search Movies
+// app.get("/api/search", async (req, res) => {
+//   const { query } = req.query;
+//   if (!query) return res.json({ results: [] });
+
+//   try {
+//     const data = await tmdb("/search/movie", { query });
+//     res.json(data);
+//   } catch (e) {
+//     console.error("Search error:", e);
+//     res.status(500).json({ error: "Search failed" });
+//   }
+// });
+
+// // Movie Details
+// app.get("/api/movie/:id", async (req, res) => {
+//   try {
+//     const data = await tmdb(`/movie/${req.params.id}`);
+//     res.json(data);
+//   } catch (e) {
+//     console.error("Movie details error:", e);
+//     res.status(500).json({ error: "Movie details error" });
+//   }
+// });
+
+// const PORT = process.env.PORT || 5000;
+
+// app.listen(PORT, "0.0.0.0", () => {
+//   console.log(`Backend running on:`);
+//   console.log(`- Local: http://localhost:${PORT}`);
+//   console.log(`- Android Emulator: http://10.0.2.2:${PORT}`);
+// });
